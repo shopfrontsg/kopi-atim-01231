@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kopi atim - Your friendly neighborhood kopitiam serving authentic local favorites in Orchard. Visit us for traditional coffee and comfort food.">
+    <meta property="og:title" content="Kopi atim - Traditional Kopitiam in Orchard">
+    <meta property="og:description" content="Your friendly neighborhood kopitiam serving authentic local favorites in Orchard. Visit us for traditional coffee and comfort food.">
+    <title>Kopi atim - Traditional Kopitiam in Orchard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2d2d2d;
+            background-color: #fefdfb;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #d4754a 0%, #a65639 100%);
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M30 0l2 8-2 8-2-8zm0 44l2 8-2 8-2-8zM0 30l8 2-8 2-8-2zm44 0l8 2-8 2-8-2z" fill="%23fff" opacity="0.05"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #25D366;
+            color: #fff;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #20ba57;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .cta-button i {
+            margin-right: 8px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: #d4754a;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #fff;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #4a4a4a;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #fef8f3;
+        }
+
+        .services-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-note {
+            font-size: 1.1rem;
+            color: #6b5b52;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            border-left: 5px solid #d4754a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .services-note i {
+            color: #d4754a;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* Hours Section */
+        .hours {
+            background-color: #fff;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 25px;
+            background-color: #fef8f3;
+            border-radius: 10px;
+            border-left: 4px solid #d4754a;
+            font-size: 1.05rem;
+        }
+
+        .hours-item .day {
+            font-weight: 600;
+            color: #2d2d2d;
+        }
+
+        .hours-item .time {
+            color: #6b5b52;
+        }
+
+        .hours-item.closed .time {
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Location Section */
+        .location {
+            background-color: #fef8f3;
+        }
+
+        .location-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .address-box {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .address-box i {
+            color: #d4754a;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .address-box p {
+            font-size: 1.15rem;
+            color: #4a4a4a;
+            line-height: 1.8;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background-color: #fef8f3;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+            color: #d4754a;
+        }
+
+        .contact-item a {
+            color: #2d2d2d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            color: #d4754a;
+        }
+
+        .whatsapp-cta {
+            margin-top: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #3d2f28;
+            color: #e8ddd1;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer strong {
+            color: #d4754a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 50px 20px;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .cta-button {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Kopi atim</h1>
+            <p class="tagline">Your Friendly Neighborhood Kopitiam</p>
+            <a href="https://wa.me/6591234567" class="cta-button" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i>WhatsApp Us Now
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <p>Welcome to Kopi atim, your friendly neighborhood kopitiam in the heart of Orchard. We're passionate about serving authentic local favorites with a warm smile. Whether you're craving a traditional kopi or looking for comfort food that reminds you of home, we're here to make your day a little brighter.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <h2>What We Serve</h2>
+        <div class="services-content">
+            <div class="services-note">
+                <i class="fas fa-coffee"></i>
+                <strong>Authentic kopitiam experience</strong> with traditional coffee, tea, and local favorites prepared fresh daily. Visit us to discover our full menu!
+            </div>
+        </div>
+    </section>
+
+    <!-- Opening Hours Section -->
+    <section class="hours">
+        <h2>Opening Hours</h2>
+        <div class="hours-grid">
+            <div class="hours-item">
+                <span class="day">Monday</span>
+                <span class="time">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+                <span class="day">Tuesday</span>
+                <span class="time">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+                <span class="day">Wednesday</span>
+                <span class="time">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+                <span class="day">Thursday</span>
+                <span class="time">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+                <span class="day">Friday</span>
+                <span class="time">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+                <span class="day">Saturday</span>
+                <span class="time">09:00 - 18:00</span>
+            </div>
+            <div class="hours-item closed">
+                <span class="day">Sunday</span>
+                <span class="time">Closed</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location">
+        <h2>Find Us</h2>
+        <div class="location-content">
+            <div class="address-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>
+                    <strong>Orchard 190</strong><br>
+                    #01-231<br>
+                    Singapore 01231
+                </p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://maps.google.com/maps?q=Orchard+190+%2301-231+Singapore+01231&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-methods">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+6591234567">+65 9123 4567</a>
+            </div>
+            <div class="whatsapp-cta">
+                <a href="https://wa.me/6591234567" class="cta-button" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i>Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Proudly listed on <strong>ShopFront SG</strong></p>
+        <p>&copy; 2024 Kopi atim. All rights reserved.</p>
+    </footer>
+</body>
+</html>
